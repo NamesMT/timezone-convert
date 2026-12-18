@@ -44,7 +44,7 @@ const main = defineCommand({
     })()
 
     if (!tz)
-      throw new Error(`Input value parse resulted not found`)
+      throw new Error(`Unknown timezone "${input}" for format "${format}"`)
 
     // eslint-disable-next-line no-console
     console.log(JSON.stringify(tz, null, 2))

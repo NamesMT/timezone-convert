@@ -87,6 +87,8 @@ import { parseTzAuto } from 'timezone-convert'
 const bucharestTz = parseTzAuto('Europe/Bucharest')
 ```
 
+Unknown timezone names return `undefined` in the library and exit with status 1 in the CLI. The three exported lookup tables have no prototype. Use `Object.hasOwn(ianaMap, name)` to check membership.
+
 ## Releasing
 
 Run `pnpm install` before checking a version locally. Use a higher SemVer without a leading `v` or build metadata. For example, `1.0.0-rc.10` follows `1.0.0-rc.2`.

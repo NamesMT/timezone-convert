@@ -73,3 +73,11 @@ describe('ianaMap', () => {
     expect(ianaMap['Asia/Saigon']).toMatchObject({ iana: 'Asia/Saigon' })
   })
 })
+
+it.each(['constructor', 'toString', '__proto__'])('rejects inherited property name %s in every format', (name) => {
+  expect(parseTzFromIana(name)).toBeUndefined()
+  expect(parseTzFromWindowsId(name)).toBeUndefined()
+  expect(parseTzFromWindowsDisplay(name)).toBeUndefined()
+  expect(parseTzFromWindowsDisplay(`(UTC) ${name}`)).toBeUndefined()
+  expect(parseTzAuto(name)).toBeUndefined()
+})

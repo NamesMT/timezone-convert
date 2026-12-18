@@ -13,7 +13,7 @@ export const {
   p.windowsDisplayMap[c.windowsDisplay] = c
   return p
 }, {
-  ianaMap: {},
-  windowsIdMap: {},
-  windowsDisplayMap: {},
+  ianaMap: Object.create(null),
+  windowsIdMap: Object.create(null),
+  windowsDisplayMap: Object.create(null),
 })
