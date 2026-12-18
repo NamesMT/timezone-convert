@@ -93,6 +93,8 @@ Unknown timezone names return `undefined` in the library and exit with status 1 
 
 Run `pnpm install` before checking a version locally. Use a higher SemVer without a leading `v` or build metadata. For example, `1.0.0-rc.10` follows `1.0.0-rc.2`.
 
+Prereleases are marked on GitHub and published to npm under `next`, leaving `latest` unchanged.
+
 Releases are **version-first and manual**: go to **Actions → Release → Run workflow**, enter the
 version to ship (e.g. `1.5.0`, without a leading `v`) and run it.
 
