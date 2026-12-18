@@ -89,6 +89,8 @@ const bucharestTz = parseTzAuto('Europe/Bucharest')
 
 ## Releasing
 
+Run `pnpm install` before checking a version locally. Use a higher SemVer without a leading `v` or build metadata. For example, `1.0.0-rc.10` follows `1.0.0-rc.2`.
+
 Releases are **version-first and manual**: go to **Actions → Release → Run workflow**, enter the
 version to ship (e.g. `1.5.0`, without a leading `v`) and run it.
 
