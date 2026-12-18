@@ -1,6 +1,41 @@
 # Changelog
 
 
+## v1.4.2
+
+[compare changes](https://github.com/NamesMT/timezone-convert/compare/v1.4.1...v1.4.2)
+
+### 🩹 Fixes
+
+- **release:** Validate canonical versions and order prereleases with semver ([ef11174](https://github.com/NamesMT/timezone-convert/commit/ef11174))
+- **release:** Validate notes before pushing the commit and tag atomically ([fb260c3](https://github.com/NamesMT/timezone-convert/commit/fb260c3))
+- Reject inherited timezone names and update TypeScript and Vitest ([44cb1b2](https://github.com/NamesMT/timezone-convert/commit/44cb1b2))
+- Build distribution files for clean npm and pnpm packs ([0958228](https://github.com/NamesMT/timezone-convert/commit/0958228))
+- Mark GitHub prereleases and publish them to npm next ([a79364f](https://github.com/NamesMT/timezone-convert/commit/a79364f))
+
+### 📖 Documentation
+
+- Add the working-method, conciseness and user-docs rules ([859e6c7](https://github.com/NamesMT/timezone-convert/commit/859e6c7))
+- Make the README rule a preference, not a false description ([81377cb](https://github.com/NamesMT/timezone-convert/commit/81377cb))
+- Add the three-tier docs convention ([988d707](https://github.com/NamesMT/timezone-convert/commit/988d707))
+- **agent:** Canonical section names and order, and the method inline ([af65073](https://github.com/NamesMT/timezone-convert/commit/af65073))
+- **agents:** Bound code-comment length, not just its topic ([4283478](https://github.com/NamesMT/timezone-convert/commit/4283478))
+- Re-baseline agent docs onto canonical blocks ([ce9978d](https://github.com/NamesMT/timezone-convert/commit/ce9978d))
+
+### 🏡 Chore
+
+- **devcontainer:** Migrate pnpm store mount to XDG ~/.local/share/pnpm ([ecae7f1](https://github.com/NamesMT/timezone-convert/commit/ecae7f1))
+
+### ✅ Tests
+
+- **release:** Distinguish invalid versions from non-increasing updates ([aec8cd0](https://github.com/NamesMT/timezone-convert/commit/aec8cd0))
+
+### ❤️ Contributors
+
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+- Codex
+- NamesMT ([@NamesMT](https://github.com/NamesMT))
+
 ## v1.4.1
 
 [compare changes](https://github.com/NamesMT/timezone-convert/compare/v1.4.0...v1.4.1)
