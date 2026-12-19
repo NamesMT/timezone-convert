@@ -49,6 +49,7 @@ The project will only supports the `ETC` IANA ids that is also used by Windows, 
   * Windows time zone id
   * IANA (Olsen) tzdb ids
 * Auto parse from any formats, just `parseTzAuto(str)`
+* Parsers trim surrounding whitespace. Windows display labels also accept a Unicode minus sign and non-breaking spaces after the UTC offset.
 
 ## Usage
 

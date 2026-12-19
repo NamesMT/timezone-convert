@@ -2,17 +2,16 @@ import type { TimezonesElement } from '#src/types.js'
 import { ianaMap, windowsDisplayMap, windowsIdMap } from '#src/dataMaps.js'
 
 export function parseTzFromIana(iana: string): TimezonesElement | undefined {
-  return ianaMap[iana]
+  return ianaMap[iana.trim()]
 }
 
 export function parseTzFromWindowsId(windowsId: string): TimezonesElement | undefined {
-  return windowsIdMap[windowsId]
+  return windowsIdMap[windowsId.trim()]
 }
 
 export function parseTzFromWindowsDisplay(windowsDisplay: string): TimezonesElement | undefined {
-  const _wD = windowsDisplay.match(/^(?:\(UTC(?:[+-]\d{1,2}(?::\d{2})?)?\) ?)?(.+)$/)?.[1]
-
-  return _wD ? windowsDisplayMap[_wD] : undefined
+  const label = windowsDisplay.trim().replace(/^\(UTC(?:[+−-]\d{1,2}(?::\d{2})?)?\)\s*/, '')
+  return windowsDisplayMap[label]
 }
 
 export function parseTzAuto(str: string): TimezonesElement | undefined {

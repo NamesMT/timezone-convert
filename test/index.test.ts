@@ -81,3 +81,18 @@ it.each(['constructor', 'toString', '__proto__'])('rejects inherited property na
   expect(parseTzFromWindowsDisplay(`(UTC) ${name}`)).toBeUndefined()
   expect(parseTzAuto(name)).toBeUndefined()
 })
+
+it.each([
+  [' (UTC−08:00)\u00A0Pacific Time (US & Canada) ', 'Pacific Time (US & Canada)'],
+  ['(UTC+05:45)  Kathmandu', 'Kathmandu'],
+  ['\t(UTC) Coordinated Universal Time\r\n', 'Coordinated Universal Time'],
+])('handles Windows display text copied from a calendar: %s', (input, label) => {
+  expect(parseTzFromWindowsDisplay(input)).toMatchObject({ windowsDisplay: label })
+  expect(parseTzAuto(input)).toBe(parseTzFromWindowsDisplay(label))
+})
+
+it('trims surrounding whitespace without changing identifiers', () => {
+  expect(parseTzAuto(' Europe/Athens\r\n')?.iana).toBe('Europe/Athens')
+  expect(parseTzFromWindowsId('  Cape Verde Standard Time ')?.windowsId).toBe('Cape Verde Standard Time')
+  expect(parseTzFromIana('Europe/ Athens')).toBeUndefined()
+})
