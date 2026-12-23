@@ -39,6 +39,8 @@
 
 The primary goal of the project is to focus on converting from one timezone format into a roughly accurate representation in other formats for possible of use with other libraries (e.g Windows display name from calendar => TZID / IANA for datetime manipulation), and AS SIMPLE AS POSSIBLE, things like extensive array mapping (Windows id => Multiple IANA ids) won't be available. A Windows id or display name returns the default IANA id that Unicode CLDR gives for it, such as `America/Chicago` for `Central Standard Time`.
 
+`Intl.DateTimeFormat().resolvedOptions()` may report a returned id under an older name, such as `Asia/Calcutta` for `Asia/Kolkata` or `Europe/Kiev` for `Europe/Kyiv`. Compare zones by their behaviour, not by the string.
+
 #### Partial 'etcetera' and 'backward' zones for IANA
 
 The project will only supports the `ETC` IANA ids that is also used by Windows, and only supports the commonly-used `backward` IANA ids (like `America/Indianapolis`), uncommon ids like `WET`, `W-SU` is not supported, but in a fast-check, this library should support a few more commonly-used ids than `windows-iana`.
