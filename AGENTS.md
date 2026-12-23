@@ -41,7 +41,8 @@ pnpm exec tsx src/cli-entry.ts "Europe/Athens"  # CLI from source; `pnpm start` 
 - `src/index.ts` — entry; re-exports `allTimezones`, `dataMaps`, `parse` and `types`.
 - `src/allTimezones.ts` — the generated data table (`readonly TimezonesElement[]`). Never edit it by hand.
 - `data/` — unmodified CLDR and tzdb inputs for the table, at the tags pinned in `scripts/generate-timezones.mjs`.
-- `src/dataMaps.ts` — folds it into `ianaMap`, `windowsIdMap` and `windowsDisplayMap`.
+- `src/primaryIanaIds.ts` — generated; the default IANA id for each Windows id. Internal.
+- `src/dataMaps.ts` — folds both into `ianaMap`, `windowsIdMap` and `windowsDisplayMap`.
 - `src/parse.ts` — `parseTzFromIana`, `parseTzFromWindowsId`, `parseTzFromWindowsDisplay` and
   `parseTzAuto` (the three, in that order).
 - `src/types.ts` — `TimezonesElement`/`TimezonesElementMap`, the shape of every entry and map.
@@ -114,7 +115,8 @@ tag still happen on the runner. Trusted-publisher setup is in the README.
   corrections in `DISPLAY_OVERRIDES`, and check every new Windows zone against the Microsoft DST blog or a patched registry.
 - CLDR maps `America/Scoresbysund`, `Antarctica/Casey` and `Antarctica/Vostok` to Windows zones whose
   offset differs from tzdb. The table follows CLDR.
-- `windowsIdMap`/`windowsDisplayMap` are last-write-wins over the rows: most Windows ids (and display names) cover many IANA ids, so a Windows lookup returns one representative (`Monrovia, Reykjavik` → `Iceland`, not `Africa/Abidjan`).
+- A Windows id or display name covers many IANA ids, and a lookup returns one: CLDR's default for it
+  (territory `001`), spelled with the current tzdb name (`Asia/Kolkata`, not CLDR's `Asia/Calcutta`).
 - `parseTzFromWindowsDisplay` strips a leading `(UTC…)`/`(UTC±hh:mm)` prefix before lookup; `parseTzFromWindowsId` does no such stripping and misses that form.
 - `scripts/*.mjs` are copied verbatim from `starter-ts` and need no repo-specific edits, except `generate-timezones.mjs`, which belongs to this repo.
 - The version must match `/^\d+\.\d+\.\d+(?:-[0-9A-Z.-]+)?$/i` — a prerelease such as `1.5.0-rc.1` is accepted; `v1.5.0` and `1.5` are rejected and must be strictly greater
