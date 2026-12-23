@@ -41,6 +41,11 @@ The primary goal of the project is to focus on converting from one timezone form
 
 `Intl.DateTimeFormat().resolvedOptions()` may report a returned id under an older name, such as `Asia/Calcutta` for `Asia/Kolkata` or `Europe/Kiev` for `Europe/Kyiv`. Compare zones by their behaviour, not by the string.
 
+#### Upgrading to 1.5.0
+
+- 72 Windows ids and display names return a different IANA id: now the common default, such as `America/Chicago` instead of `US/Indiana-Starke`. The offsets have been the same since 2015, but check any code that stores or compares the id.
+- `America/Indiana/Valparaiso` returns `undefined`. It never was an IANA id.
+
 #### Partial 'etcetera' and 'backward' zones for IANA
 
 The project will only supports the `ETC` IANA ids that is also used by Windows, and only supports the commonly-used `backward` IANA ids (like `America/Indianapolis`), uncommon ids like `WET`, `W-SU` is not supported, but in a fast-check, this library should support a few more commonly-used ids than `windows-iana`.
