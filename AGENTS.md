@@ -32,19 +32,21 @@ pnpm run release:check 1.5.0    # validate a version against package.json
 pnpm run release:preview        # print the changelog the next release would get
 pnpm run watch                  # tsx watch src/index.ts (bare; pass no arg)
 pnpm run prerelease             # alias of `pnpm run check`
+node scripts/generate-timezones.mjs --fetch     # regenerate the data table after changing a pinned tag
 pnpm exec tsx src/cli-entry.ts "Europe/Athens"  # CLI from source; `pnpm start` is bare tsx and reads the arg as a module path
 ```
 
 ## Structure
 
 - `src/index.ts` — entry; re-exports `allTimezones`, `dataMaps`, `parse` and `types`.
-- `src/allTimezones.ts` — the data table (`readonly TimezonesElement[]`), the single source of truth.
+- `src/allTimezones.ts` — the generated data table (`readonly TimezonesElement[]`). Never edit it by hand.
+- `data/` — unmodified CLDR and tzdb inputs for the table, at the tags pinned in `scripts/generate-timezones.mjs`.
 - `src/dataMaps.ts` — folds it into `ianaMap`, `windowsIdMap` and `windowsDisplayMap`.
 - `src/parse.ts` — `parseTzFromIana`, `parseTzFromWindowsId`, `parseTzFromWindowsDisplay` and
   `parseTzAuto` (the three, in that order).
 - `src/types.ts` — `TimezonesElement`/`TimezonesElementMap`, the shape of every entry and map.
 - `src/cli-entry.ts` — `citty` CLI behind the `timezone-convert` bin; excluded from coverage.
-- `test/**` — `index.test.ts`, `allTimezones.test.ts`, `validIanaIds.ts`; `#src/*` imports carry a
+- `test/**` — `index.test.ts`, `allTimezones.test.ts` (table against `data/`); `#src/*` imports carry a
   `.js` suffix on `.ts` files.
 - `.github/workflows/` — `test-and-codecov.yml` (push/PR: types + coverage), `typedoc.yml` (push:
   Pages docs), `release.yml` (manual, below).
@@ -106,10 +108,14 @@ tag still happen on the runner. Trusted-publisher setup is in the README.
 
 ## Gotchas
 
-- Partial IANA support is deliberate: only the `Etc/*` ids Windows uses plus common `backward` ids
-  (`WET`, `W-SU` absent); the test skips `Etc/` ids instead of matching `validIanaIds`.
-- `windowsIdMap`/`windowsDisplayMap` are last-write-wins over 555 rows: 139 Windows ids (and display names) cover many IANA ids, so a Windows lookup returns one representative (`Monrovia, Reykjavik` → `Iceland`, not `Africa/Abidjan`).
+- Partial IANA support is deliberate: `UNSUPPORTED_IANA_IDS` in the generator leaves out uncommon ids
+  such as `WET` and `W-SU`.
+- Display names in CLDR exist only as XML comments and can be wrong. Microsoft is the authority: put
+  corrections in `DISPLAY_OVERRIDES`, and check every new Windows zone against the Microsoft DST blog or a patched registry.
+- CLDR maps `America/Scoresbysund`, `Antarctica/Casey` and `Antarctica/Vostok` to Windows zones whose
+  offset differs from tzdb. The table follows CLDR.
+- `windowsIdMap`/`windowsDisplayMap` are last-write-wins over the rows: most Windows ids (and display names) cover many IANA ids, so a Windows lookup returns one representative (`Monrovia, Reykjavik` → `Iceland`, not `Africa/Abidjan`).
 - `parseTzFromWindowsDisplay` strips a leading `(UTC…)`/`(UTC±hh:mm)` prefix before lookup; `parseTzFromWindowsId` does no such stripping and misses that form.
-- `scripts/*.mjs` are copied verbatim from `starter-ts` and need no repo-specific edits.
+- `scripts/*.mjs` are copied verbatim from `starter-ts` and need no repo-specific edits, except `generate-timezones.mjs`, which belongs to this repo.
 - The version must match `/^\d+\.\d+\.\d+(?:-[0-9A-Z.-]+)?$/i` — a prerelease such as `1.5.0-rc.1` is accepted; `v1.5.0` and `1.5` are rejected and must be strictly greater
   than the current one.
