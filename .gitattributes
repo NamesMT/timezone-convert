@@ -1,0 +1,3 @@
+data/* text eol=lf
+src/allTimezones.ts text eol=lf
+src/primaryIanaIds.ts text eol=lf

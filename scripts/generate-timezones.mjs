@@ -40,7 +40,7 @@ const UNSUPPORTED_IANA_IDS = new Set(['CET', 'EET', 'EST', 'HST', 'MET', 'MST', 
 const TZDB_FILES = ['africa', 'antarctica', 'asia', 'australasia', 'backward', 'etcetera', 'europe', 'northamerica', 'southamerica']
 
 const root = new URL('../', import.meta.url)
-const read = path => readFile(new URL(path, root), 'utf8')
+const read = async path => (await readFile(new URL(path, root), 'utf8')).replaceAll('\r\n', '\n')
 const write = (path, text) => writeFile(new URL(path, root), text)
 
 async function download(url) {
