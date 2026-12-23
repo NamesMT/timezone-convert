@@ -1,10 +1,13 @@
 import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import process from 'node:process'
+import { fileURLToPath } from 'node:url'
 import { allTimezones, ianaMap, parseTzAuto, parseTzFromWindowsDisplay, parseTzFromWindowsId } from '#src/index.js'
 import { describe, expect, it } from 'vitest'
 
-const read = (path: string) => readFileSync(new URL(`../data/${path}`, import.meta.url), 'utf8')
+const read = (path: string) => readFileSync(new URL(`../data/${path}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
 
 const tzdbIds = new Set(read('tzdb-ids.txt').split('\n'))
 const mapZones = [...read('windowsZones.xml').matchAll(/<mapZone other="(.+?)" territory="(.+?)" type="(.+?)"/g)]
@@ -72,6 +75,24 @@ describe('windows display names', () => {
 describe('allTimezones', () => {
   it('matches the generator output for the pinned sources', () => {
     execFileSync(process.execPath, ['scripts/generate-timezones.mjs', '--check'], { cwd: new URL('..', import.meta.url), timeout: 30_000 })
+  })
+
+  it('accepts sources checked out with CRLF line endings', () => {
+    const root = fileURLToPath(new URL('..', import.meta.url))
+    const copy = mkdtempSync(join(tmpdir(), 'timezone-convert-'))
+    try {
+      for (const directory of ['data', 'scripts', 'src']) {
+        cpSync(join(root, directory), join(copy, directory), { recursive: true })
+        for (const file of readdirSync(join(copy, directory))) {
+          const path = join(copy, directory, file)
+          writeFileSync(path, readFileSync(path, 'utf8').replace(/\r?\n/g, '\r\n'))
+        }
+      }
+      execFileSync(process.execPath, ['scripts/generate-timezones.mjs', '--check'], { cwd: copy, timeout: 30_000 })
+    }
+    finally {
+      rmSync(copy, { recursive: true })
+    }
   })
 
   it.each(Object.entries(overrides))('still needs its override for %s', (iana, { cldr }) => {
