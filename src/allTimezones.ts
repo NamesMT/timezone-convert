@@ -1009,8 +1009,8 @@ export const allTimezones: readonly TimezonesElement[] = [
   },
   {
     iana: 'America/Scoresbysund',
-    windowsDisplay: 'Azores',
-    windowsId: 'Azores Standard Time',
+    windowsDisplay: 'Greenland',
+    windowsId: 'Greenland Standard Time',
   },
   {
     iana: 'America/Shiprock',
@@ -1119,8 +1119,8 @@ export const allTimezones: readonly TimezonesElement[] = [
   },
   {
     iana: 'Antarctica/Casey',
-    windowsDisplay: 'Solomon Is., New Caledonia',
-    windowsId: 'Central Pacific Standard Time',
+    windowsDisplay: 'Perth',
+    windowsId: 'W. Australia Standard Time',
   },
   {
     iana: 'Antarctica/Davis',
@@ -1169,8 +1169,8 @@ export const allTimezones: readonly TimezonesElement[] = [
   },
   {
     iana: 'Antarctica/Vostok',
-    windowsDisplay: 'Bishkek',
-    windowsId: 'Central Asia Standard Time',
+    windowsDisplay: 'Ashgabat, Tashkent',
+    windowsId: 'West Asia Standard Time',
   },
   {
     iana: 'Arctic/Longyearbyen',
