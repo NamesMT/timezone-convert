@@ -11,8 +11,9 @@ export function parseTzFromWindowsId(windowsId: string): TimezonesElement | unde
 
 export function parseTzFromWindowsDisplay(windowsDisplay: string): TimezonesElement | undefined {
   const text = windowsDisplay.trim()
-  const label = text.replace(/^\(UTC(?:[+−-]\d{1,2}(?::\d{2})?)?\)\s*/, '')
-  const offset = text.slice(0, text.length - label.length).trim()
+  const [prefix = '', sign = '', hours = '', minutes = '00'] = text.match(/^\(UTC(?:([+−-])(\d{1,2})(?::(\d{2}))?)?\)\s*/) ?? []
+  const label = text.slice(prefix.length)
+  const offset = `(UTC${sign.replace('−', '-')}${hours.padStart(2, '0')}:${minutes})`
   return windowsDisplayMap[`${offset} ${label}`] ?? windowsDisplayMap[label]
 }
 
