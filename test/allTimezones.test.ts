@@ -37,6 +37,28 @@ describe('windows lookups', () => {
   })
 })
 
+describe('windows display names', () => {
+  it.each([
+    ['(UTC+05:00) Astana', 'Qyzylorda Standard Time', 'Astana'],
+    ['(UTC+06:00) Bishkek', 'Central Asia Standard Time', 'Bishkek'],
+    ['(UTC-07:00) La Paz, Mazatlan', 'Mountain Standard Time (Mexico)', 'La Paz, Mazatlan'],
+  ])('knows the current name %s', (input, windowsId, windowsDisplay) => {
+    expect(parseTzAuto(input)).toMatchObject({ windowsId, windowsDisplay })
+    expect(parseTzAuto(windowsDisplay)).toMatchObject({ windowsId, windowsDisplay })
+  })
+
+  it.each([
+    ['(UTC+06:00) Astana', 'Central Asia Standard Time'],
+    ['(UTC+06:00)\u00A0Astana', 'Central Asia Standard Time'],
+    ['(UTC+06:00) Nur-Sultan', 'Central Asia Standard Time'],
+    ['Nur-Sultan', 'Central Asia Standard Time'],
+    ['(UTC+05:00) Qyzylorda', 'Qyzylorda Standard Time'],
+    ['(UTC-07:00) Chihuahua, La Paz, Mazatlan', 'Mountain Standard Time (Mexico)'],
+  ])('still accepts the earlier name %s', (input, windowsId) => {
+    expect(parseTzAuto(input)).toBe(parseTzFromWindowsId(windowsId))
+  })
+})
+
 describe('allTimezones', () => {
   it('matches the generator output for the pinned sources', () => {
     execFileSync(process.execPath, ['scripts/generate-timezones.mjs', '--check'], { cwd: new URL('..', import.meta.url), timeout: 30_000 })

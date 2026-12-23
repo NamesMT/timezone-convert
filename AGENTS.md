@@ -117,7 +117,7 @@ tag still happen on the runner. Trusted-publisher setup is in the README.
   offset differs from tzdb. The table follows CLDR.
 - A Windows id or display name covers many IANA ids, and a lookup returns one: CLDR's default for it
   (territory `001`), spelled with the current tzdb name (`Asia/Kolkata`, not CLDR's `Asia/Calcutta`).
-- `parseTzFromWindowsDisplay` strips a leading `(UTC…)`/`(UTC±hh:mm)` prefix before lookup; `parseTzFromWindowsId` does no such stripping and misses that form.
+- `parseTzFromWindowsDisplay` strips a leading `(UTC…)`/`(UTC±hh:mm)` prefix before lookup, except for a full label listed in `earlierDisplayNames`; `parseTzFromWindowsId` does no such stripping and misses that form.
 - `scripts/*.mjs` are copied verbatim from `starter-ts` and need no repo-specific edits, except `generate-timezones.mjs`, which belongs to this repo.
 - The version must match `/^\d+\.\d+\.\d+(?:-[0-9A-Z.-]+)?$/i` — a prerelease such as `1.5.0-rc.1` is accepted; `v1.5.0` and `1.5` are rejected and must be strictly greater
   than the current one.
