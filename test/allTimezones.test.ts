@@ -14,6 +14,13 @@ const mapZones = [...read('windowsZones.xml').matchAll(/<mapZone other="(.+?)" t
 const currentIds = new Map([...read('timezone.xml').matchAll(/alias="([^"]+)" iana="([^"]+)"/g)]
   .flatMap(([, ids, current]) => ids.split(' ').map(id => [id, current])))
 
+// CLDR lags tzdb here. If CLDR changes one of these, remove the override in the generator too.
+const overrides: Record<string, { cldr: string, windowsId: string }> = {
+  'America/Scoresbysund': { cldr: 'Azores Standard Time', windowsId: 'Greenland Standard Time' },
+  'Antarctica/Casey': { cldr: 'Central Pacific Standard Time', windowsId: 'W. Australia Standard Time' },
+  'Antarctica/Vostok': { cldr: 'Central Asia Standard Time', windowsId: 'West Asia Standard Time' },
+}
+
 describe('windows lookups', () => {
   it('return the CLDR default zone (territory 001)', () => {
     const defaults = mapZones.filter(({ territory }) => territory === '001')
@@ -67,17 +74,21 @@ describe('allTimezones', () => {
     execFileSync(process.execPath, ['scripts/generate-timezones.mjs', '--check'], { cwd: new URL('..', import.meta.url), timeout: 30_000 })
   })
 
+  it.each(Object.entries(overrides))('still needs its override for %s', (iana, { cldr }) => {
+    expect(mapZones.filter(({ zones }) => zones.includes(iana)).map(({ windowsId }) => windowsId)).toEqual([cldr])
+  })
+
   it('lists only tzdb ids', () => {
     expect(allTimezones.map(timezone => timezone.iana).filter(iana => !tzdbIds.has(iana)))
       // Retired from tzdb, still accepted by Intl
       .toEqual(['Canada/East-Saskatchewan'])
   })
 
-  it('maps every CLDR zone to its Windows id', () => {
+  it('maps every zone as CLDR does, apart from the overrides', () => {
     expect(mapZones.length).toBeGreaterThan(300)
     const wrong = mapZones.flatMap(({ windowsId, zones }) => zones
-      .filter(zone => tzdbIds.has(zone) && ianaMap[zone]?.windowsId !== windowsId)
-      .map(zone => `${zone}: ${ianaMap[zone]?.windowsId} instead of ${windowsId}`))
+      .map(zone => ({ zone, actual: ianaMap[zone]?.windowsId, expected: overrides[zone]?.windowsId ?? windowsId }))
+      .filter(({ zone, actual, expected }) => tzdbIds.has(zone) && actual !== expected))
     expect(wrong).toEqual([])
   })
 

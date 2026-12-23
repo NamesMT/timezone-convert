@@ -113,8 +113,8 @@ tag still happen on the runner. Trusted-publisher setup is in the README.
   such as `WET` and `W-SU`.
 - Display names in CLDR exist only as XML comments and can be wrong. Microsoft is the authority: put
   corrections in `DISPLAY_OVERRIDES`, and check every new Windows zone against the Microsoft DST blog or a patched registry.
-- CLDR maps `America/Scoresbysund`, `Antarctica/Casey` and `Antarctica/Vostok` to Windows zones whose
-  offset differs from tzdb. The table follows CLDR.
+- CLDR can lag tzdb. `WINDOWS_ID_OVERRIDES` in the generator corrects three such zones, and the tests
+  fail once CLDR changes one of them, so the override gets reviewed.
 - A Windows id or display name covers many IANA ids, and a lookup returns one: CLDR's default for it
   (territory `001`), spelled with the current tzdb name (`Asia/Kolkata`, not CLDR's `Asia/Calcutta`).
 - `parseTzFromWindowsDisplay` strips a leading `(UTC…)`/`(UTC±hh:mm)` prefix before lookup, except for a full label listed in `earlierDisplayNames`; `parseTzFromWindowsId` does no such stripping and misses that form.

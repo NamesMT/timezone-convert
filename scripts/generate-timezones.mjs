@@ -20,6 +20,17 @@ const DISPLAY_OVERRIDES = {
   'Qyzylorda Standard Time': 'Astana',
 }
 
+// Zones whose offset changed in tzdb while CLDR kept the old Windows id. Each replacement matches
+// tzdb 2026f and the Windows rules throughout 2025-2027. Remove an entry once CLDR changes its mapping.
+const WINDOWS_ID_OVERRIDES = {
+  // tzdb 2023d: -01/+00 became -02/-01 on 2024-03-31, like the rest of Greenland
+  'America/Scoresbysund': { cldr: 'Azores Standard Time', windowsId: 'Greenland Standard Time' },
+  // tzdb 2023d: +08 instead of +11
+  'Antarctica/Casey': { cldr: 'Central Pacific Standard Time', windowsId: 'W. Australia Standard Time' },
+  // tzdb 2023d: +05 since 2023-12-18
+  'Antarctica/Vostok': { cldr: 'Central Asia Standard Time', windowsId: 'West Asia Standard Time' },
+}
+
 // Dropped by tzdb, but still a CLDR alias and accepted by Intl.
 const RETIRED_IANA_IDS = ['Canada/East-Saskatchewan']
 
@@ -77,6 +88,7 @@ async function generate() {
   }
 
   const rows = new Map()
+  const displays = new Map()
   const primaries = []
   let label
   for (const [, comment, windowsId, territory, zones] of windowsZones.matchAll(
@@ -90,24 +102,30 @@ async function generate() {
       throw new Error(`No display name for ${windowsId}`)
     if (territory === '001')
       primaries.push([windowsId, currentIds.get(zones) ?? zones])
-    const windowsDisplay = DISPLAY_OVERRIDES[windowsId] ?? label
+    displays.set(windowsId, DISPLAY_OVERRIDES[windowsId] ?? label)
     for (const zone of zones.split(' ').filter(Boolean)) {
       for (const iana of aliases.get(zone) ?? [zone]) {
         if (!ianaIds.has(iana) || UNSUPPORTED_IANA_IDS.has(iana))
           continue
         const known = rows.get(iana)
-        if (known && known.windowsId !== windowsId)
-          throw new Error(`${iana} maps to both ${known.windowsId} and ${windowsId}`)
-        rows.set(iana, { windowsDisplay, windowsId })
+        if (known && known !== windowsId)
+          throw new Error(`${iana} maps to both ${known} and ${windowsId}`)
+        rows.set(iana, windowsId)
       }
     }
   }
 
-  const entries = [...rows].sort(([a], [b]) => a < b ? -1 : 1).map(([iana, { windowsDisplay, windowsId }]) =>
-    `  {\n    iana: ${quote(iana)},\n    windowsDisplay: ${quote(windowsDisplay)},\n    windowsId: ${quote(windowsId)},\n  },\n`)
+  for (const [iana, { cldr, windowsId }] of Object.entries(WINDOWS_ID_OVERRIDES)) {
+    if (rows.get(iana) !== cldr)
+      throw new Error(`CLDR no longer maps ${iana} to ${cldr}. Review its override.`)
+    rows.set(iana, windowsId)
+  }
+
+  const entries = [...rows].sort(([a], [b]) => a < b ? -1 : 1).map(([iana, windowsId]) =>
+    `  {\n    iana: ${quote(iana)},\n    windowsDisplay: ${quote(displays.get(windowsId))},\n    windowsId: ${quote(windowsId)},\n  },\n`)
 
   for (const [windowsId, iana] of primaries) {
-    if (rows.get(iana)?.windowsId !== windowsId)
+    if (rows.get(iana) !== windowsId)
       throw new Error(`${iana}, the default for ${windowsId}, is missing from the table`)
   }
 
