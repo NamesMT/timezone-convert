@@ -50,6 +50,9 @@ describe('windows display names', () => {
   it.each([
     ['(UTC+06:00) Astana', 'Central Asia Standard Time'],
     ['(UTC+06:00)\u00A0Astana', 'Central Asia Standard Time'],
+    ['(UTC+6:00) Astana', 'Central Asia Standard Time'],
+    ['(UTC+6) Astana', 'Central Asia Standard Time'],
+    ['(UTC+06) Astana', 'Central Asia Standard Time'],
     ['(UTC+06:00) Nur-Sultan', 'Central Asia Standard Time'],
     ['Nur-Sultan', 'Central Asia Standard Time'],
     ['(UTC+05:00) Qyzylorda', 'Qyzylorda Standard Time'],
