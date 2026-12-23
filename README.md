@@ -19,6 +19,7 @@
     * [Important notes](#important-notes)
       * [Imperfect accuracy](#imperfect-accuracy)
       * [Partial 'etcetera' and 'backward' zones for IANA](#partial-etcetera-and-backward-zones-for-iana)
+      * [Windows machines without the 2026 updates](#windows-machines-without-the-2026-updates)
   * [Features](#features)
   * [Usage](#usage)
     * [CLI](#cli)
@@ -41,6 +42,20 @@ The primary goal of the project is to focus on converting from one timezone form
 #### Partial 'etcetera' and 'backward' zones for IANA
 
 The project will only supports the `ETC` IANA ids that is also used by Windows, and only supports the commonly-used `backward` IANA ids (like `America/Indianapolis`), uncommon ids like `WET`, `W-SU` is not supported, but in a fast-check, this library should support a few more commonly-used ids than `windows-iana`.
+
+#### Windows machines without the 2026 updates
+
+Most of British Columbia, Alberta and Manitoba stopped changing their clocks in 2026. Microsoft added three Windows time zones for them in the September and October 2026 updates, and this library returns those ids. A Windows machine or service without the updates rejects them, so check that the target knows the id before you use it.
+
+The previous ids are an hour off every winter. Until the target is updated, use a zone with the same offset instead:
+
+| Returned id | Temporary replacement |
+| --- | --- |
+| `British Columbia Standard Time` | `Yukon Standard Time` |
+| `Alberta Standard Time` | `Canada Central Standard Time` |
+| `Manitoba Standard Time` | `SA Pacific Standard Time` |
+
+The first two are Microsoft's own workarounds ([British Columbia](https://techcommunity.microsoft.com/blog/dstblog/british-columbia-2026-time-zone-update-available-now/4564507), [Alberta](https://techcommunity.microsoft.com/blog/dstblog/alberta-2026-time-zone-update-available-now/4564506)). For [Manitoba](https://techcommunity.microsoft.com/blog/dstblog/manitoba-2026-time-zone-update-available-now/4564515), Microsoft suggests Eastern Time with automatic daylight saving turned off; `SA Pacific Standard Time` is the closest id that has no daylight saving. Replacements match current time only, so do not use them for dates before November 2026.
 
 ## Features
 
@@ -127,6 +142,8 @@ pnpm run release:preview     # print the changelog the next release would get
 ```
 
 ## License
+
+The time zone data is generated from [Unicode CLDR](https://cldr.unicode.org) under the [Unicode License](./data/LICENSE-unicode.txt) and the public domain [IANA time zone database](https://www.iana.org/time-zones).
 
 [![License][license-src]][license-href]
 
