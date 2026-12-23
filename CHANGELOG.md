@@ -1,6 +1,42 @@
 # Changelog
 
 
+## v1.5.0
+
+[compare changes](https://github.com/NamesMT/timezone-convert/compare/v1.4.2...v1.5.0)
+
+### 🚀 Enhancements
+
+- Return the default IANA zone for Windows ids and display names ([05a1f31](https://github.com/NamesMT/timezone-convert/commit/05a1f31))
+
+### 🩹 Fixes
+
+- Parse copied calendar labels with Unicode minus and surrounding whitespace ([600ba33](https://github.com/NamesMT/timezone-convert/commit/600ba33))
+- Generate zone data from CLDR 49.1 to correct 13 mappings ([ca95ace](https://github.com/NamesMT/timezone-convert/commit/ca95ace))
+- Recognise current Windows display names for Astana and Bishkek ([03cb674](https://github.com/NamesMT/timezone-convert/commit/03cb674))
+- Match earlier Windows display names with short UTC offsets ([6a77f0f](https://github.com/NamesMT/timezone-convert/commit/6a77f0f))
+- Map Scoresbysund, Casey and Vostok to zones with the right offset ([ed1a8af](https://github.com/NamesMT/timezone-convert/commit/ed1a8af))
+- Ship the Unicode license with the package ([0fb8461](https://github.com/NamesMT/timezone-convert/commit/0fb8461))
+
+### 📖 Documentation
+
+- Explain that Intl may report an older zone name ([47b46f7](https://github.com/NamesMT/timezone-convert/commit/47b46f7))
+- Tell upgraders which results change in 1.5.0 ([ec20eec](https://github.com/NamesMT/timezone-convert/commit/ec20eec))
+
+### 📦 Build
+
+- Support CRLF checkouts in the time zone generator ([f6f377c](https://github.com/NamesMT/timezone-convert/commit/f6f377c))
+
+### 🤖 CI
+
+- Check npm provenance metadata and support guarded publish-only retries ([f73f934](https://github.com/NamesMT/timezone-convert/commit/f73f934))
+- Update Node actions and limit checkout credentials to read-only fetches ([cc1920c](https://github.com/NamesMT/timezone-convert/commit/cc1920c))
+
+### ❤️ Contributors
+
+- NamesMT ([@NamesMT](https://github.com/NamesMT))
+- Trung Dang ([@NamesMT](https://github.com/NamesMT))
+
 ## v1.4.2
 
 [compare changes](https://github.com/NamesMT/timezone-convert/compare/v1.4.1...v1.4.2)
