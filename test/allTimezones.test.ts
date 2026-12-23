@@ -10,6 +10,33 @@ const tzdbIds = new Set(read('tzdb-ids.txt').split('\n'))
 const mapZones = [...read('windowsZones.xml').matchAll(/<mapZone other="(.+?)" territory="(.+?)" type="(.+?)"/g)]
   .map(([, windowsId, territory, zones]) => ({ windowsId, territory, zones: zones.trim().split(' ') }))
 
+// CLDR keeps the oldest id in each alias group stable and names the current tzdb id separately.
+const currentIds = new Map([...read('timezone.xml').matchAll(/alias="([^"]+)" iana="([^"]+)"/g)]
+  .flatMap(([, ids, current]) => ids.split(' ').map(id => [id, current])))
+
+describe('windows lookups', () => {
+  it('return the CLDR default zone (territory 001)', () => {
+    const defaults = mapZones.filter(({ territory }) => territory === '001')
+    expect(defaults).toHaveLength(142)
+    for (const { windowsId, zones: [zone] } of defaults) {
+      const expected = ianaMap[currentIds.get(zone) ?? zone]
+      expect(expected).toMatchObject({ windowsId })
+      expect(parseTzFromWindowsId(windowsId)).toBe(expected)
+      expect(parseTzFromWindowsDisplay(expected.windowsDisplay)).toBe(expected)
+    }
+  })
+
+  it.each([
+    ['Central Standard Time', 'America/Chicago'],
+    ['(UTC+09:00) Osaka, Sapporo, Tokyo', 'Asia/Tokyo'],
+    ['India Standard Time', 'Asia/Kolkata'],
+    ['FLE Standard Time', 'Europe/Kyiv'],
+    ['UTC', 'Etc/UTC'],
+  ])('resolve %s to %s', (input, iana) => {
+    expect((parseTzFromWindowsId(input) ?? parseTzFromWindowsDisplay(input))?.iana).toBe(iana)
+  })
+})
+
 describe('allTimezones', () => {
   it('matches the generator output for the pinned sources', () => {
     execFileSync(process.execPath, ['scripts/generate-timezones.mjs', '--check'], { cwd: new URL('..', import.meta.url), timeout: 30_000 })
