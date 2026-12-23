@@ -11,12 +11,13 @@ import process from 'node:process'
 const CLDR_TAG = 'release-49-1'
 const TZDB_TAG = '2026f'
 
-// Labels Windows shows that CLDR's comments have wrong or out of date.
+// Labels that Windows 11 26H2 shows (registry TzVersion 7ea0006) and CLDR's comments do not match.
 const DISPLAY_OVERRIDES = {
   'Alberta Standard Time': 'Mountain Time (Alberta)',
   'British Columbia Standard Time': 'Pacific Time (British Columbia)',
-  'Central Asia Standard Time': 'Nur-Sultan',
+  'Central Asia Standard Time': 'Bishkek',
   'Mountain Standard Time (Mexico)': 'La Paz, Mazatlan',
+  'Qyzylorda Standard Time': 'Astana',
 }
 
 // Dropped by tzdb, but still a CLDR alias and accepted by Intl.

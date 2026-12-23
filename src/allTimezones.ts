@@ -1169,7 +1169,7 @@ export const allTimezones: readonly TimezonesElement[] = [
   },
   {
     iana: 'Antarctica/Vostok',
-    windowsDisplay: 'Nur-Sultan',
+    windowsDisplay: 'Bishkek',
     windowsId: 'Central Asia Standard Time',
   },
   {
@@ -1254,7 +1254,7 @@ export const allTimezones: readonly TimezonesElement[] = [
   },
   {
     iana: 'Asia/Bishkek',
-    windowsDisplay: 'Nur-Sultan',
+    windowsDisplay: 'Bishkek',
     windowsId: 'Central Asia Standard Time',
   },
   {
@@ -1399,7 +1399,7 @@ export const allTimezones: readonly TimezonesElement[] = [
   },
   {
     iana: 'Asia/Kashgar',
-    windowsDisplay: 'Nur-Sultan',
+    windowsDisplay: 'Bishkek',
     windowsId: 'Central Asia Standard Time',
   },
   {
@@ -1524,7 +1524,7 @@ export const allTimezones: readonly TimezonesElement[] = [
   },
   {
     iana: 'Asia/Qyzylorda',
-    windowsDisplay: 'Qyzylorda',
+    windowsDisplay: 'Astana',
     windowsId: 'Qyzylorda Standard Time',
   },
   {
@@ -1634,7 +1634,7 @@ export const allTimezones: readonly TimezonesElement[] = [
   },
   {
     iana: 'Asia/Urumqi',
-    windowsDisplay: 'Nur-Sultan',
+    windowsDisplay: 'Bishkek',
     windowsId: 'Central Asia Standard Time',
   },
   {
@@ -2064,7 +2064,7 @@ export const allTimezones: readonly TimezonesElement[] = [
   },
   {
     iana: 'Etc/GMT-6',
-    windowsDisplay: 'Nur-Sultan',
+    windowsDisplay: 'Bishkek',
     windowsId: 'Central Asia Standard Time',
   },
   {
@@ -2484,7 +2484,7 @@ export const allTimezones: readonly TimezonesElement[] = [
   },
   {
     iana: 'Indian/Chagos',
-    windowsDisplay: 'Nur-Sultan',
+    windowsDisplay: 'Bishkek',
     windowsId: 'Central Asia Standard Time',
   },
   {
